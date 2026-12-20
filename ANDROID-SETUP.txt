@@ -1,0 +1,18 @@
+# KeyBlade EU – Android-ready web app
+
+This package adds Android/Chrome PWA installation support to the tested KeyBlade EU app.
+The vehicle and locksmith reference data files (`data.js`, `chips.js`, `extras.js`) are unchanged.
+
+## Install on an Android phone
+1. Upload the contents of this folder to a website served over HTTPS (or run it on localhost for testing). A ZIP opened directly from Downloads or `file://` cannot install a PWA.
+2. Open the website address in Chrome on Android.
+3. Open Chrome's menu (⋮) and choose **Install app** or **Add to Home screen**.
+4. Confirm. KeyBlade EU should then open in its own app-style window.
+
+## Offline use
+After the first successful online visit, the service worker caches the app's local files for offline use. The two remote font services may not be available offline; the app uses fallback fonts.
+
+## Notes
+- This is an installable web app (PWA), not yet a signed APK.
+- Publishing publicly requires hosting over HTTPS and a suitable domain.
+- The database files are preserved exactly; this package is for Android installation support only.
