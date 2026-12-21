@@ -1,8 +1,8 @@
 (function () {
-  const SUPABASE_URL = "https://ngxemqramftkktpqgslv.supabase.co";
+  const SUPABASE_URL = "https://ngxemqramftkktpqgslv.supabase.co/rest/v1/";
   const SUPABASE_KEY = "sb_publishable_vbKmXruJUrjqFPXlTfCgKA_OXU94kxn";
 
-    async function getTable(table) {
+  async function getTable(table) {
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/${table}?select=*`,
       {
@@ -22,6 +22,13 @@
 
     return response.json();
   }
+
+  function loadApp() {
+    const script = document.createElement("script");
+    script.src = "app.js";
+    document.body.appendChild(script);
+  }
+
   async function loadDatabase() {
     const [
       brands,
@@ -79,15 +86,25 @@
     const newExtras = {};
 
     variants.forEach(variant => {
-      const model = models.find(m => m.id === variant.model_id);
+      const model = models.find(
+        item => item.id === variant.model_id
+      );
+
       if (!model) return;
 
-      const brand = brands.find(b => b.id === model.brand_id);
+      const brand = brands.find(
+        item => item.id === model.brand_id
+      );
+
       if (!brand) return;
 
-      const key = `${brand.name}|${model.name}|${variant.generation || ""}`;
+      const key =
+        `${brand.name}|${model.name}|${variant.generation || ""}`;
 
-      const chip = chips.find(c => c.variant_id === variant.id);
+      const chip = chips.find(
+        item => item.variant_id === variant.id
+      );
+
       if (chip) {
         newChips[key] = [
           (chip.chips || []).join(", ") || "Check original key",
@@ -95,7 +112,10 @@
         ];
       }
 
-      const extra = extras.find(e => e.variant_id === variant.id);
+      const extra = extras.find(
+        item => item.variant_id === variant.id
+      );
+
       if (extra) {
         newExtras[key] = {
           freq: extra.frequency || "Check original key",
