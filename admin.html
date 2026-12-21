@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeyBlade EU — Database Admin</title><link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><a href="index.html">← KeyBlade EU</a><div><strong>Database administration</strong><small>Local editing · export before publishing</small></div></header>
+<main>
+<section class="notice"><b>Important:</b> Changes made here are stored in this browser until exported. This starter does not publish changes to all users or provide secure sign-in. Keep your original database backup.</section>
+<section class="stats" id="stats"></section>
+<nav><button class="active" data-tab="vehicles">Vehicles & makes</button><button data-tab="blades">Blade profiles</button></nav>
+<section id="vehicles" class="panel">
+<div class="toolbar"><input id="filter" placeholder="Find a make or model"><button id="addMake">＋ Add make</button><button id="addModel">＋ Add model</button></div>
+<div class="columns"><aside id="makeList"></aside><article id="editor"><p>Select a make to edit its models.</p></article></div>
+</section>
+<section id="blades" class="panel" hidden>
+<div class="toolbar"><input id="bladeFilter" placeholder="Find blade profile"><button id="addBlade">＋ Add blade profile</button></div><div id="bladeList"></div>
+</section>
+<section class="export"><h2>Save and export</h2><p>Export creates replacement <code>data.js</code>, <code>chips.js</code> and <code>extras.js</code> files, plus a JSON backup. Review changes before replacing the live files.</p><button id="exportAll">Download updated database files</button><button class="secondary" id="reset">Discard local edits and reload original</button><p id="status" role="status"></p></section>
+</main>
+<script src="data.js"></script><script src="chips.js"></script><script src="extras.js"></script><script src="admin.js"></script>
+</body></html>
