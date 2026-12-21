@@ -4,7 +4,7 @@
 
   async function getTable(table) {
     const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/${table}?select=*`,
+      `${SUPABASE_URL.replace(/\/+$/, "").replace(/\/rest\/v1$/, "")}/rest/v1/${table}?select=*`,
       {
         headers: {
           apikey: SUPABASE_KEY,
