@@ -14,8 +14,8 @@
     );
 
     if (!response.ok) {
-      throw new Error(`Could not load ${table}: ${response.status}`);
-    }
+      const detail = await response.text();
+throw new Error(`Could not load ${table}: ${response.status} - ${detail}`);
 
     return response.json();
   }
