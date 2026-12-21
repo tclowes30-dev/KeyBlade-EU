@@ -7,9 +7,8 @@
       `${SUPABASE_URL.replace(/\/+$/, "").replace(/\/rest\/v1$/, "")}/rest/v1/${table}?select=*`,
       {
         headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`
-        },
+  apikey: SUPABASE_KEY
+},
         cache: "no-store"
       }
     );
