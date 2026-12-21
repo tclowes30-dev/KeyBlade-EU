@@ -2,30 +2,26 @@
   const SUPABASE_URL = "https://ngxemqramftkktpqgslv.supabase.co";
   const SUPABASE_KEY = "sb_publishable_vbKmXruJUrjqFPXlTfCgKA_OXU94kxn";
 
-  async function getTable(table) {
+    async function getTable(table) {
     const response = await fetch(
-      `${SUPABASE_URL.replace(/\/+$/, "").replace(/\/rest\/v1$/, "")}/rest/v1/${table}?select=*`,
+      `${SUPABASE_URL}/rest/v1/${table}?select=*`,
       {
         headers: {
-  apikey: SUPABASE_KEY
-},
+          apikey: SUPABASE_KEY
+        },
         cache: "no-store"
       }
     );
 
     if (!response.ok) {
       const detail = await response.text();
-throw new Error(`Could not load ${table}: ${response.status} - ${detail}`);
+      throw new Error(
+        `Could not load ${table}: ${response.status} - ${detail}`
+      );
+    }
 
     return response.json();
   }
-
-  function loadApp() {
-    const script = document.createElement("script");
-    script.src = "app.js";
-    document.body.appendChild(script);
-  }
-
   async function loadDatabase() {
     const [
       brands,
