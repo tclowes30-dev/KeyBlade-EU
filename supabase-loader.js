@@ -1,5 +1,5 @@
 (function () {
-  const SUPABASE_URL = "https://ngxemqramftkktpqgslv.supabase.co/rest/v1/";
+  const SUPABASE_URL = "https://ngxemqramftkktpqgslv.supabase.co";
   const SUPABASE_KEY = "sb_publishable_vbKmXruJUrjqFPXlTfCgKA_OXU94kxn";
 
   async function getTable(table) {
